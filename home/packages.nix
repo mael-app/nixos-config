@@ -77,8 +77,12 @@
     fd
     bind
 
-    # AI coding assistants
+    # AI coding assistants. Claude Code's config (CLAUDE.md, settings, skills,
+    # MCP servers) lives in ~/Developer/claude-config, shared with macOS.
     claude-code
+    # Playwright MCP server with its patched Firefox; the npx build cannot run
+    # on NixOS. Started by claude-config's bin/playwright-mcp wrapper.
+    playwright-mcp
     # Electron only uses the Secret Service on desktops it recognizes;
     # under Hyprland it falls back to plain text and drops the sign-in.
     (claude-desktop.overrideAttrs (old: {

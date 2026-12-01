@@ -29,7 +29,7 @@ in
       websearch.provider = "random";
 
       # Browser automation through the nixpkgs Playwright MCP build, the
-      # same one Claude Code uses (./claude-code.nix). `npx -y ...@latest`
+      # same one Claude Code uses (packages.nix). `npx -y ...@latest`
       # would fetch and run whatever npm serves on every start, unpinned.
       mcp.servers.playwright = {
         type = "local";
