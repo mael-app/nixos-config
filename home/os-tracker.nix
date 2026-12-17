@@ -8,7 +8,7 @@
 
   services.os-tracker = {
     enable = true;
-    apiUrl = "https://os-tracker.mael-app.workers.dev";
+    apiUrl = "https://os-tracker.justmael.me";
     interval = 120;
 
     # Holds `OS_TRACKER_TOKEN=<token>`, read by systemd when the service
