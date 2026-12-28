@@ -33,21 +33,35 @@
     dconf.enable = true;
   };
 
-  # 1Password only talks to browsers whose binary it recognizes. Brave from
-  # nixpkgs runs out of the Nix store, so the app rejects its extension, which
-  # then shows as signed in with an empty vault. Listing the process name here
-  # allows it.
-  environment.etc."1password/custom_allowed_browsers" = {
-    text = ''
-      brave
-    '';
-    mode = "0755";
-  };
+  environment = {
+    # 1Password only talks to browsers whose binary it recognizes. Brave from
+    # nixpkgs runs out of the Nix store, so the app rejects its extension, which
+    # then shows as signed in with an empty vault. Listing the process name here
+    # allows it.
+    etc."1password/custom_allowed_browsers" = {
+      text = ''
+        brave
+      '';
+      mode = "0755";
+    };
 
-  # Run Electron/Chromium apps (VS Code, Discord, 1Password...) as native
-  # Wayland clients instead of through XWayland: sharp text with fractional
-  # scaling. NixOS wrappers only add the Wayland flags when this is set.
-  environment.sessionVariables.NIXOS_OZONE_WL = "1";
+    # Run Electron/Chromium apps (VS Code, Discord, 1Password...) as native
+    # Wayland clients instead of through XWayland: sharp text with fractional
+    # scaling. NixOS wrappers only add the Wayland flags when this is set.
+    sessionVariables.NIXOS_OZONE_WL = "1";
+
+    # Only what the system itself needs. Everything the desktop account runs is
+    # installed by Home Manager, so `home-manager switch` can update it without
+    # rebuilding the system; see ../home.
+    systemPackages = with pkgs; [
+      # Icon fallbacks every GTK application expects to find, including those
+      # run by other users such as the greeter.
+      adwaita-icon-theme
+      hicolor-icon-theme
+
+      man-pages
+    ];
+  };
 
   # Portals are managed here only. programs.hyprland already contributes both
   # xdg-desktop-portal-hyprland and xdg-desktop-portal-gtk, so extraPortals
@@ -60,18 +74,6 @@
       "gtk"
     ];
   };
-
-  # Only what the system itself needs. Everything the desktop account runs is
-  # installed by Home Manager, so `home-manager switch` can update it without
-  # rebuilding the system; see ../home.
-  environment.systemPackages = with pkgs; [
-    # Icon fallbacks every GTK application expects to find, including those
-    # run by other users such as the greeter.
-    adwaita-icon-theme
-    hicolor-icon-theme
-
-    man-pages
-  ];
 
   # Thunar talks to removable media, the trash and network shares through
   # gvfs. udisks2 alone only exposes the block devices; without gvfs a plugged
